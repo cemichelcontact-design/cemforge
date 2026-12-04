@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact CEMForge Publishing – Nous serions ravis d’avoir de vos nouvelles.">
+    <title>Contact - CEMForge Publishing</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="icon" href="../images/logo-square.jpg" type="image/jpeg">
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <a href="index.html">
+                <img src="../images/logo.jpg" alt="CEMForge Publishing" class="logo">
+            </a>
+            <button class="menu-toggle" aria-label="Ouvrir le menu">&#9776;</button>
+            <nav class="nav">
+                <a href="index.html">Livres</a>
+                <a href="contact.html" class="active">Contact</a>
+            </nav>
+            <div class="lang-switcher">
+                <a href="../contact.html">EN</a>
+                <span class="lang-divider">|</span>
+                <a href="../de/contact.html">DE</a>
+                <span class="lang-divider">|</span>
+                <span class="lang-active">FR</span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="contact-section">
+            <h1>Nous contacter</h1>
+            <p>Que vous ayez une question sur nos livres, que vous souhaitiez partager vos impressions de lecteur ou simplement dire bonjour, nous serions ravis d’avoir de vos nouvelles !</p>
+
+            <a href="mailto:cemichel.contact@gmail.com" class="btn btn-primary contact-email">
+                <span>&#9993;</span> cemichel.contact@gmail.com
+            </a>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 CEMForge Publishing. Tous droits réservés. | <a href="index.html">Retour aux livres</a></p>
+    </footer>
+
+    <script>
+        document.querySelector('.menu-toggle').addEventListener('click', function() {
+            document.querySelector('.nav').classList.toggle('active');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CEMForge Publishing – Des fantômes du passé aux étoiles de l’avenir.">
+    <title>CEMForge Publishing</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="icon" href="../images/logo-square.jpg" type="image/jpeg">
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <a href="index.html">
+                <img src="../images/logo.jpg" alt="CEMForge Publishing" class="logo">
+            </a>
+            <button class="menu-toggle" aria-label="Ouvrir le menu">&#9776;</button>
+            <nav class="nav">
+                <a href="index.html" class="active">Livres</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <div class="lang-switcher">
+                <a href="../index.html">EN</a>
+                <span class="lang-divider">|</span>
+                <a href="../de/index.html">DE</a>
+                <span class="lang-divider">|</span>
+                <span class="lang-active">FR</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>Bienvenue chez CEMForge Publishing</h1>
+        <p>Des fantômes du passé aux étoiles de l’avenir</p>
+    </section>
+
+    <main>
+        <h2 class="section-title">Nos livres</h2>
+
+        <div class="book-grid">
+            <!-- Roko, la vampire -->
+            <article class="book-card">
+                <a href="books/roko-la-vampire.html">
+                    <div class="book-card-image">
+                        <img src="../images/books/Roko_la_vampire_Kindle_KDP_1600x2560.jpg" alt="Roko, la vampire">
+                    </div>
+                </a>
+                <div class="book-card-content">
+                    <h3 class="book-card-title">Roko, la vampire</h3>
+                    <p class="book-card-tagline">Le monde a pris fin. Roko a dormi pendant ce temps.</p>
+                    <p class="book-card-tagline">Bientôt disponible</p>
+                    <a href="books/roko-la-vampire.html" class="book-card-link">En savoir plus &rarr;</a>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 CEMForge Publishing. Tous droits réservés. | <a href="contact.html">Contact</a></p>
+    </footer>
+
+    <script>
+        document.querySelector('.menu-toggle').addEventListener('click', function() {
+            document.querySelector('.nav').classList.toggle('active');
+        });
+    </script>
+</body>
+</html>

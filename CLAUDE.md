@@ -26,6 +26,7 @@ Pure static site: no framework, no bundler, no JavaScript dependencies.
 - `books/*.html` — Individual English book detail pages
 - `de/index.html` / `de/contact.html` — German equivalents of root pages
 - `de/books/*.html` — German book detail pages
+- `fr/index.html` / `fr/contact.html` / `fr/books/*.html` — French pages (same depth rules as `de/`)
 - `css/styles.css` — Single shared stylesheet for all pages (EN and DE)
 - `images/books/` — Book cover images; German editions are named with `DE` in the filename
 - `details/books.txt` — Canonical book summaries and taglines (source of truth for copy)
@@ -43,7 +44,7 @@ English pages live at the root; German pages live under `de/`. Path depth affect
 | `de/index.html` | `../css/styles.css` | `../images/...` |
 | `de/books/*.html` | `../../css/styles.css` | `../../images/...` |
 
-Only books with a German edition show the EN/DE language switcher. Echoes of the Veil → Widerhalle des Schleiers; The Chosen keeps its English title in German with subtitle "Eine Dokumentation (Aus Versehen)". Craving, In Their Place, and In Their Name have no German editions.
+Only books with a German edition show the EN/DE language switcher. Echoes of the Veil → Widerhalle des Schleiers; The Chosen keeps its English title in German with subtitle "Eine Dokumentation (Aus Versehen)". Roko → "Roko, die Vampirin" (DE) and "Roko, la vampire" (FR); Roko is currently the only French title, and its pages show an EN | DE | FR switcher. Craving, In Their Place, and In Their Name have no German editions.
 
 ## Book series
 
@@ -71,6 +72,26 @@ Rules for this folder:
   makes hosting it in a public repo acceptable.
 - `sw.js` is network-first, so a normal reload always picks up a new deploy.
   Bump the `CACHE` constant only if the caching strategy itself changes.
+- **The app is in daily use with months of real history in `localStorage`
+  (`gymlog.v1`).** Any data-model change must keep old saved data and
+  imported backups working — read old shapes, don't migrate destructively.
+
+How it works (all in `index.html`):
+
+- State is `{ schema, activities, templates, sessions, current }`. The theme
+  is a separate per-device key (`gymlog.theme`) and is excluded from backups.
+- One delegated `click` handler dispatches on `data-act`; one `input` handler
+  writes fields straight into `state` without re-rendering (keeps focus).
+  Text fields must be handled before its number parsing.
+- A template's `items` order is the order a new workout lists its
+  activities; the editor reorders them with ↑/↓ buttons.
+- Strength entries still store a `sets` array, but the UI treats every set
+  as identical: one Sets / Reps / kg row (`strengthBody` / `setStrength`).
+  Older sessions with varied sets still display; prefill uses the last set.
+- The template editor sheet is marked by `sheet.dataset.tpl`; leaving it
+  (Done or tapping outside) goes through `closeTemplate()`.
+- No test suite. Check syntax by extracting the second `<script>` block and
+  running `node --check` on it; the user tests on their phone after deploy.
 
 ## Git / deploy
 
